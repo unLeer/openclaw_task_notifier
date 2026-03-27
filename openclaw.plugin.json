@@ -1,0 +1,51 @@
+{
+  "id": "task-notifier",
+  "name": "Task Notifier",
+  "description": "Bind external long-running tasks to an OpenClaw session and inject a completion update when they finish.",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "pollIntervalMs": {
+        "type": "number",
+        "minimum": 1
+      },
+      "maxBindingsPerPoll": {
+        "type": "number",
+        "minimum": 1
+      },
+      "deliverByDefault": {
+        "type": "boolean"
+      },
+      "systemPromptPath": {
+        "type": "string"
+      },
+      "taskServer": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "baseUrl": {
+            "type": "string"
+          },
+          "token": {
+            "type": "string"
+          },
+          "requestTimeoutMs": {
+            "type": "number",
+            "minimum": 1
+          },
+          "contextLimit": {
+            "type": "number",
+            "minimum": 1
+          },
+          "insecure": {
+            "type": "boolean"
+          },
+          "taskDetailUrlTemplate": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
